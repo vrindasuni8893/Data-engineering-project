@@ -1,0 +1,252 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyM84RmDoHGm9klSCxd8HD7V",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/vrindasuni8893/Data-engineering-project/blob/main/PART%201%20Q19\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 22,
+      "metadata": {
+        "id": "U1sK1tW5Yf85"
+      },
+      "outputs": [],
+      "source": [
+        "import pandas as pd"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import os\n",
+        "\n",
+        "print(os.listdir())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "iXN36_a5aMSV",
+        "outputId": "d0d2ecd3-5060-4d12-b7e7-3820f20831c5"
+      },
+      "execution_count": 23,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['.config', 'Brent Oil.xlsx', 'silver 100 years.xlsx', 'swift_currency_tracker_all_reports.xlsx', 'Gold 100years.xlsx', 'sample_data']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.read_excel(\"Brent Oil.xlsx\")\n",
+        "\n",
+        "df[['Date','Value']] = df.iloc[:,0].str.split(',', expand=True)\n",
+        "\n",
+        "print(df.isnull().sum())\n",
+        "\n",
+        "print(\"Duplicate Dates =\", df['Date'].duplicated().sum())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "D3RDYcd7aZSl",
+        "outputId": "a1b52f0a-9c6c-42bb-ebc3-e5c5d746e790"
+      },
+      "execution_count": 24,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Date,\"Value\"    0\n",
+            "Date            0\n",
+            "Value           0\n",
+            "dtype: int64\n",
+            "Duplicate Dates = 0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "gold = pd.read_excel(\"Gold 100years.xlsx\")\n",
+        "\n",
+        "gold[['Date','Value']] = gold.iloc[:,0].str.split(',', expand=True)\n",
+        "\n",
+        "print(gold.isnull().sum())\n",
+        "\n",
+        "print(\"Duplicate Dates =\", gold['Date'].duplicated().sum())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "kf0ulWRbagZO",
+        "outputId": "eabe20d9-7401-4b22-e3ea-5f6055b5aadd"
+      },
+      "execution_count": 25,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Date,\"Value\"    0\n",
+            "Date            0\n",
+            "Value           0\n",
+            "dtype: int64\n",
+            "Duplicate Dates = 0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "silver = pd.read_excel(\"silver 100 years.xlsx\")\n",
+        "\n",
+        "silver[['Date','Value']] = silver.iloc[:,0].str.split(',', expand=True)\n",
+        "\n",
+        "print(silver.isnull().sum())\n",
+        "\n",
+        "print(\"Duplicate Dates =\", silver['Date'].duplicated().sum())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "7qCKq7KXaj7D",
+        "outputId": "92fa10f0-131c-4583-b0dd-ef908a0cf9ad"
+      },
+      "execution_count": 26,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Date,\"Value\"    0\n",
+            "Date            0\n",
+            "Value           0\n",
+            "dtype: int64\n",
+            "Duplicate Dates = 0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "swift = pd.read_excel(\"swift_currency_tracker_all_reports.xlsx\")\n",
+        "\n",
+        "print(swift.isnull().sum())\n",
+        "\n",
+        "print(\"Duplicate Months =\", swift['data_month'].duplicated().sum())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MamrlvhCaoQ3",
+        "outputId": "a6fcb13d-e56b-4eb3-ca5e-2a5c1751c4f9"
+      },
+      "execution_count": 27,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "report_month             0\n",
+            "data_month               0\n",
+            "source_report_name       0\n",
+            "metric                   0\n",
+            "category                 0\n",
+            "currency_or_economy      0\n",
+            "value                   42\n",
+            "unit                    42\n",
+            "rmb_global_rank        280\n",
+            "notes                   24\n",
+            "dtype: int64\n",
+            "Duplicate Months = 326\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "swift = pd.read_excel(\"swift_currency_tracker_all_reports.xlsx\")\n",
+        "\n",
+        "print(swift.head(10))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "DvfxLiJpdasM",
+        "outputId": "ea6de37e-b796-49c2-8c79-b2fd252d68c9"
+      },
+      "execution_count": 28,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "  report_month data_month source_report_name                metric  \\\n",
+            "0   2026-01-01 2025-12-01        RMB Tracker  Global Payment Share   \n",
+            "1   2026-01-01 2025-12-01        RMB Tracker  Global Payment Share   \n",
+            "2   2026-01-01 2025-12-01        RMB Tracker  Global Payment Share   \n",
+            "3   2026-01-01 2025-12-01        RMB Tracker  Global Payment Share   \n",
+            "4   2026-01-01 2025-12-01        RMB Tracker  Global Payment Share   \n",
+            "5   2026-01-01 2025-12-01        RMB Tracker  Global Payment Share   \n",
+            "6   2026-01-01 2025-12-01        RMB Tracker  Global Payment Share   \n",
+            "7   2026-01-01 2025-12-01        RMB Tracker  Global Payment Share   \n",
+            "8   2026-01-01 2025-12-01        RMB Tracker  Global Payment Share   \n",
+            "9   2026-01-01 2025-12-01        RMB Tracker  Global Payment Share   \n",
+            "\n",
+            "           category currency_or_economy  value unit  rmb_global_rank    notes  \n",
+            "0  Currency Ranking                 USD  50.49    %              NaN   Rank 1  \n",
+            "1  Currency Ranking                 EUR  21.90    %              NaN   Rank 2  \n",
+            "2  Currency Ranking                 GBP   6.73    %              NaN   Rank 3  \n",
+            "3  Currency Ranking                 CAD   3.44    %              NaN   Rank 4  \n",
+            "4  Currency Ranking                 JPY   3.42    %              NaN   Rank 5  \n",
+            "5  Currency Ranking                 CNY   2.73    %              6.0   Rank 6  \n",
+            "6  Currency Ranking                 HKD   1.68    %              NaN   Rank 7  \n",
+            "7  Currency Ranking                 AUD   1.60    %              NaN   Rank 8  \n",
+            "8  Currency Ranking                 SGD   1.33    %              NaN   Rank 9  \n",
+            "9  Currency Ranking                 CHF   0.95    %              NaN  Rank 10  \n"
+          ]
+        }
+      ]
+    }
+  ]
+}
